@@ -38,7 +38,7 @@ export default defineConfig({
       { text: '本地预览', link: '/playground/' },
       {
         text: 'GitHub',
-        link: 'https://github.com/aihaonan/hnanai-ui',
+        link: 'https://github.com/hnanai/hnanai-ui',
       },
     ],
 
@@ -74,7 +74,7 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/aihaonan/hnanai-ui' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/hnanai/hnanai-ui' }],
 
     docFooter: { prev: '上一篇', next: '下一篇' },
     outline: { label: '本页目录', level: [2, 3] },

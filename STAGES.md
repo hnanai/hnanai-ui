@@ -548,5 +548,5 @@ pnpm demo:dev        # 阶段七：http://localhost:5190
 
 ## 仓库地址
 
-- 组件库（含文档站）：`https://github.com/aihaonan/hnanai-ui`
-- 业务消费示例：`https://github.com/aihaonan/hnanai-ui-demo`
+- 组件库（含文档站）：`https://github.com/hnanai/hnanai-ui`
+- 业务消费示例：`https://github.com/hnanai/hnanai-ui-demo`

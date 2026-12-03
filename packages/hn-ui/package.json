@@ -10,16 +10,16 @@
     "hn-ui"
   ],
   "license": "MIT",
-  "author": "aihaonan",
+  "author": "hnanai",
   "type": "module",
-  "homepage": "https://github.com/aihaonan/hnanai-ui#readme",
+  "homepage": "https://github.com/hnanai/hnanai-ui#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aihaonan/hnanai-ui.git",
+    "url": "git+https://github.com/hnanai/hnanai-ui.git",
     "directory": "packages/hn-ui"
   },
   "bugs": {
-    "url": "https://github.com/aihaonan/hnanai-ui/issues"
+    "url": "https://github.com/hnanai/hnanai-ui/issues"
   },
   "files": [
     "dist",
