@@ -1,0 +1,13 @@
+node_modules/
+dist/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.cache/
+*.tgz
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# demo-app 是独立的业务仓库，拥有自己的 .git
+demo-app/

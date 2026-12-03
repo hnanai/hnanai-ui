@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: 类型检查 / 构建 / 发布契约校验
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 组件库类型检查
+        run: pnpm typecheck
+
+      - name: 构建组件库
+        run: pnpm build
+
+      - name: 校验别名指向源码
+        run: pnpm verify:alias
+
+      - name: 校验 dist 与发布契约
+        run: pnpm verify:dist
+
+      - name: 构建文档站
+        run: pnpm docs:build

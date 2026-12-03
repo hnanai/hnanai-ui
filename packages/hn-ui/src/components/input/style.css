@@ -1,0 +1,108 @@
+.hn-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--hn-color-border-strong);
+  border-radius: var(--hn-radius);
+  background-color: var(--hn-color-bg);
+  color: var(--hn-color-text);
+  transition: border-color var(--hn-transition), box-shadow var(--hn-transition),
+    background-color var(--hn-transition);
+}
+
+.hn-input:hover:not(.is-disabled) {
+  border-color: var(--hn-color-primary);
+}
+
+.hn-input.is-focused {
+  border-color: var(--hn-color-primary);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.18);
+}
+
+.hn-input.is-error {
+  border-color: var(--hn-color-danger);
+}
+
+.hn-input.is-error.is-focused {
+  box-shadow: 0 0 0 3px rgba(240, 68, 56, 0.18);
+}
+
+.hn-input.is-disabled {
+  background-color: var(--hn-color-bg-soft);
+  border-color: var(--hn-color-border);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ---------- 尺寸 ---------- */
+.hn-input--small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.hn-input--medium {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.hn-input--large {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+/* ---------- 内部元素 ---------- */
+.hn-input__inner {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.hn-input__inner::placeholder {
+  color: var(--hn-color-text-placeholder);
+}
+
+.hn-input__inner:disabled {
+  cursor: not-allowed;
+}
+
+.hn-input__prefix,
+.hn-input__suffix {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hn-color-text-secondary);
+  font-size: 14px;
+}
+
+.hn-input__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--hn-color-border);
+  color: var(--hn-color-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--hn-transition), color var(--hn-transition);
+}
+
+.hn-input__clear:hover {
+  background-color: var(--hn-color-text-secondary);
+  color: #fff;
+}

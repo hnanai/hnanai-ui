@@ -1,0 +1,64 @@
+{
+  "name": "@hnanai/hn-ui",
+  "version": "0.1.0",
+  "description": "Hn UI - 一套克制、专业的 Vue 3 基础组件库（Button / Input / Card / Tag）",
+  "keywords": [
+    "vue",
+    "vue3",
+    "ui",
+    "component-library",
+    "hn-ui"
+  ],
+  "license": "MIT",
+  "author": "aihaonan",
+  "type": "module",
+  "homepage": "https://github.com/aihaonan/hnanai-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aihaonan/hnanai-ui.git",
+    "directory": "packages/hn-ui"
+  },
+  "bugs": {
+    "url": "https://github.com/aihaonan/hnanai-ui/issues"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/hn-ui.umd.cjs",
+  "module": "./dist/hn-ui.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/hn-ui.es.js",
+      "require": "./dist/hn-ui.umd.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit",
+    "pack": "npm pack",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "typescript": "~5.5.4",
+    "vite": "^5.4.10",
+    "vue": "^3.5.12",
+    "vue-tsc": "^2.1.10"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

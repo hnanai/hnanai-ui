@@ -1,0 +1,93 @@
+.hn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--hn-radius-sm);
+  font-family: var(--hn-font-family);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--hn-transition), color var(--hn-transition),
+    border-color var(--hn-transition), transform var(--hn-transition);
+}
+
+.hn-tag.is-round {
+  border-radius: var(--hn-radius-pill);
+}
+
+/* ---------- 尺寸 ---------- */
+.hn-tag--small {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.hn-tag--medium {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* ---------- 类型 ---------- */
+.hn-tag--default {
+  background-color: var(--hn-color-bg-soft);
+  border-color: var(--hn-color-border);
+  color: var(--hn-color-text-secondary);
+}
+
+.hn-tag--primary {
+  background-color: var(--hn-color-primary-soft);
+  border-color: rgba(47, 107, 255, 0.24);
+  color: var(--hn-color-primary);
+}
+
+.hn-tag--success {
+  background-color: rgba(18, 183, 106, 0.12);
+  border-color: rgba(18, 183, 106, 0.28);
+  color: var(--hn-color-success);
+}
+
+.hn-tag--warning {
+  background-color: rgba(247, 144, 9, 0.12);
+  border-color: rgba(247, 144, 9, 0.28);
+  color: #b96f00;
+}
+
+.hn-tag--danger {
+  background-color: rgba(240, 68, 56, 0.12);
+  border-color: rgba(240, 68, 56, 0.28);
+  color: var(--hn-color-danger);
+}
+
+/* ---------- 关闭按钮 ---------- */
+.hn-tag__content {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hn-tag__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: -2px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity var(--hn-transition), background-color var(--hn-transition),
+    transform var(--hn-transition);
+}
+
+.hn-tag__close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.08);
+  transform: scale(1.15);
+}

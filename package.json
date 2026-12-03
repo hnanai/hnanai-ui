@@ -1,0 +1,24 @@
+{
+  "name": "hnanai-ui-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hn UI - Vue 3 组件库工作区（组件库包 + 文档站）",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter @hnanai/hn-ui build",
+    "typecheck": "pnpm --filter @hnanai/hn-ui typecheck",
+    "docs:dev": "pnpm --filter hn-ui-docs dev",
+    "docs:build": "pnpm --filter hn-ui-docs build",
+    "docs:preview": "pnpm --filter hn-ui-docs preview",
+    "pack": "pnpm build && pnpm --filter @hnanai/hn-ui pack",
+    "demo:install": "cd demo-app && npm install",
+    "demo:dev": "cd demo-app && npm run dev",
+    "verify:alias": "node scripts/link-verify.mjs",
+    "verify:dist": "node scripts/check-dist.mjs",
+    "verify": "pnpm verify:alias && pnpm verify:dist"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@9.3.0"
+}

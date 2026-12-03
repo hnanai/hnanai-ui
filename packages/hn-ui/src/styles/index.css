@@ -1,0 +1,69 @@
+/* ============================================================
+   Hn UI · 主题变量与全局重置
+   所有组件只消费 --hn-* 变量，业务方改主题只需覆盖变量
+   ============================================================ */
+
+:root {
+  /* 主色 */
+  --hn-color-primary: #2f6bff;
+  --hn-color-primary-hover: #4d81ff;
+  --hn-color-primary-active: #1f4ed8;
+  --hn-color-primary-soft: #eaf0ff;
+
+  /* 功能色 */
+  --hn-color-success: #12b76a;
+  --hn-color-warning: #f79009;
+  --hn-color-danger: #f04438;
+
+  /* 中性色 */
+  --hn-color-text: #1f2329;
+  --hn-color-text-secondary: #5b6270;
+  --hn-color-text-placeholder: #9aa1ad;
+  --hn-color-bg: #ffffff;
+  --hn-color-bg-soft: #f7f8fa;
+  --hn-color-border: #e5e7eb;
+  --hn-color-border-strong: #d0d5dd;
+
+  /* 圆角 / 阴影 / 尺寸 */
+  --hn-radius-sm: 6px;
+  --hn-radius: 8px;
+  --hn-radius-lg: 12px;
+  --hn-radius-pill: 999px;
+  --hn-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --hn-shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --hn-shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
+
+  /* 动画 */
+  --hn-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 字体 */
+  --hn-font-family: 'PingFang SC', 'PingFang-SC', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif;
+}
+
+/* 深色模式：文档站切换 dark 时自动生效 */
+html.dark,
+[data-hn-theme='dark'] {
+  --hn-color-primary: #5b8cff;
+  --hn-color-primary-hover: #7ba3ff;
+  --hn-color-primary-active: #3f6fe0;
+  --hn-color-primary-soft: #1b2740;
+
+  --hn-color-text: #e8eaee;
+  --hn-color-text-secondary: #a3aab6;
+  --hn-color-text-placeholder: #6b7280;
+  --hn-color-bg: #1a1d23;
+  --hn-color-bg-soft: #22262e;
+  --hn-color-border: #2e333c;
+  --hn-color-border-strong: #3b414c;
+  --hn-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --hn-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --hn-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* 基础重置：只作用于 hn 组件自身，避免污染业务全局 */
+[class^='hn-'],
+[class*=' hn-'] {
+  box-sizing: border-box;
+  font-family: var(--hn-font-family);
+}
