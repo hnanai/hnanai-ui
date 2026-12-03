@@ -423,12 +423,44 @@ npm view @hnanai/hn-ui version dist.tarball
 > 真实发布需要你在本机执行一次 `npm login`（账号已注册）。发布后执行上面两条命令即可校验。
 > 发布前已确认 `npm view @hnanai/hn-ui version` 返回 `E404`（包名未被占用）。
 
-发布后打 tag：
+### 真实发布操作步骤（需本机登录）
+
+```bash
+# 1. 登录 npm（互动式，只需一次）
+npm login
+
+# 2. 确认身份
+npm whoami          # 应输出你的 npm 用户名
+
+# 3. 进入包目录发布（prepublishOnly 会自动重新构建）
+cd packages/hn-ui
+npm publish         # publishConfig.access=public 已声明，scope 包可直接发布
+
+# 4. 校验线上包
+npm view @hnanai/hn-ui version dist.tarball
+```
+
+CI 中可用 token 免登录发布：
+
+```bash
+NPM_TOKEN=<你的token> npm publish --//registry.npmjs.org/:_authToken=$NPM_TOKEN
+```
+
+> token 只通过环境变量注入，**不要写入仓库任何文件**。`.npmrc` 已在 `.gitignore` 覆盖范围内。
+
+### 替代方案：GitHub Actions 自动发布
+
+仓库已带 `.github/workflows/ci.yml`（类型检查 + 构建 + 契约校验）与 `.github/workflows/docs.yml`（文档站部署 Pages）。
+如需自动发包，可新增一个 `on: push: tags: 'v*'` 的工作流，读取 `secrets.NPM_TOKEN` 后执行 `npm publish`。
+
+发布后打 tag（**本阶段已完成**）：
 
 ```bash
 git tag -a v0.1.0 -m "release: @hnanai/hn-ui@0.1.0"
 git push origin main --tags
 ```
+
+✅ 实测：`v0.1.0` tag 已创建并推送到 GitHub，`git tag -l` 输出 `v0.1.0`。
 
 ---
 
@@ -548,5 +580,23 @@ pnpm demo:dev        # 阶段七：http://localhost:5190
 
 ## 仓库地址
 
-- 组件库（含文档站）：`https://github.com/hnanai/hnanai-ui`
-- 业务消费示例：`https://github.com/hnanai/hnanai-ui-demo`
+| 仓库 | 地址 | 状态 |
+| --- | --- | --- |
+| 组件库（含文档站） | <https://github.com/hnanai/hnanai-ui> | 已推送 `main` + tag `v0.1.0` |
+| 业务消费示例 | <https://github.com/hnanai/hnanai-ui-demo> | 已推送 `main` |
+| npm 包 | <https://www.npmjs.com/package/@hnanai/hn-ui> | 待 `npm login` 后发布 |
+
+两个仓库相互独立（各自拥有 `.git`），`demo-app/` 被根仓库 `.gitignore` 忽略，避免嵌套仓库。
+
+## 阶段完成度总览
+
+| 阶段 | 状态 | 说明 |
+| --- | --- | --- |
+| 一 工程搭建 | ✅ 完成 | `pnpm typecheck` 通过 |
+| 二 组件与文档手册 | ✅ 完成 | 4 组件 + 12 路由全 200，浏览器渲染验证 |
+| 三 本地预览 | ✅ 完成 | `/playground/` 渲染 10 按钮 / 4 标签 / 3 输入框 / 2 卡片 |
+| 四 实时调试 | ✅ 完成 | `verify:alias` 全通过 + HMR 实测（改 CSS 不刷新即生效） |
+| 五 打包构建 | ✅ 完成 | `verify:dist` 21 项全通过 |
+| 六 发布 npm | ⚠️ 部分完成 | tarball 验证完成；真实 `npm publish` 需本机 `npm login` |
+| 七 安装消费闭环 | ✅ 完成 | tarball 安装 + 类型检查 0 错误 + 页面渲染 + 交互/主题验证 |
+| GitHub 仓库 | ✅ 完成 | 两个公共仓库创建并推送，含 `v0.1.0` tag |
