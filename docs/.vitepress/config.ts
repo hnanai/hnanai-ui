@@ -7,6 +7,9 @@ export default defineConfig({
   title: 'Hn UI',
   description: '一套克制、专业的 Vue 3 基础组件库',
   lang: 'zh-CN',
+  // GitHub Pages 项目站点部署在 /hnanai-ui/ 子路径下；
+  // 本地开发默认根路径，CI 通过 DOCS_BASE 注入，保证本地与线上都能复现
+  base: process.env.DOCS_BASE || '/',
   lastUpdated: true,
   cleanUrls: true,
 

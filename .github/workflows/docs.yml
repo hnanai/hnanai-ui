@@ -22,9 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 版本由根 package.json 的 packageManager 字段决定，
+      # 这里不能再传 with.version，否则会报 Multiple versions of pnpm specified
       - uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - uses: actions/setup-node@v4
         with:
@@ -36,6 +36,10 @@ jobs:
 
       - name: 构建文档站
         run: pnpm docs:build
+        env:
+          # GitHub Pages 项目站点固定部署在 /<repo>/ 子路径，
+          # 不设置会导致线上 HTML 引用的 /assets/* 全部 404
+          DOCS_BASE: /hnanai-ui/
 
       - uses: actions/configure-pages@v5
 
